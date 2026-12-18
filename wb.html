@@ -60,17 +60,11 @@
   .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 14px rgba(79,124,255,.3)}
   .hidden{display:none}
 
-  /* ===== Календарь ===== */
   .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .cal-head .month{font-size:19px;font-weight:800}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
   .cal-dow{text-align:center;font-size:11px;color:var(--muted);font-weight:700;padding:6px 0;text-transform:uppercase;letter-spacing:.4px}
-
-  .cal-day{
-    min-height:92px;border:1px solid var(--border);border-radius:12px;padding:5px;
-    cursor:pointer;background:var(--card);font-size:13px;transition:.18s;
-    position:relative;overflow:hidden;display:flex;flex-direction:column;
-  }
+  .cal-day{min-height:92px;border:1px solid var(--border);border-radius:12px;padding:5px;cursor:pointer;background:var(--card);font-size:13px;transition:.18s;position:relative;overflow:hidden;display:flex;flex-direction:column}
   .cal-day:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(79,124,255,.15)}
   .cal-day.other{opacity:.3;cursor:default}
   .cal-day.other:hover{transform:none;box-shadow:none;border-color:var(--border)}
@@ -78,35 +72,19 @@
   .cal-day .num{font-weight:800;font-size:13px;position:relative;z-index:2;line-height:1}
   .cal-day .pay{position:absolute;right:6px;top:5px;color:var(--warn);font-size:12px;font-weight:800;z-index:2}
   .cal-day .emp-list{margin-top:4px;display:flex;flex-direction:column;gap:2px;position:relative;z-index:2}
-  .cal-day .emp{
-    font-size:11px;font-weight:800;padding:2px 5px;border-radius:6px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    background:rgba(255,255,255,.9);color:#0f172a;line-height:1.25;
-  }
+  .cal-day .emp{font-size:11px;font-weight:800;padding:2px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.9);color:#0f172a;line-height:1.25}
   [data-theme="dark"] .cal-day .emp{background:rgba(15,23,42,.75);color:#fff}
   .cal-day .emp .st{display:inline-block;font-size:9px;margin-left:3px;opacity:.85}
-
-  /* Заливка всей ячейки цветом смены */
   .cal-day.has-shift{color:#fff}
-  .cal-day.has-shift .num{color:#fff}
-  .cal-day.has-shift .pay{color:#fff;opacity:.9}
+  .cal-day.has-shift .num,.cal-day.has-shift .pay{color:#fff}
   .cal-day.has-shift .emp{background:rgba(255,255,255,.22);color:#fff}
-  .cal-day.has-shift .emp .st{color:#fff}
-
-  /* 1 сотрудник — полный цвет */
   .cal-day.single{background:var(--shift-color);border-color:var(--shift-color)}
-  /* несколько сотрудников — диагональные полосы цветов */
-  .cal-day.multi{
-    background:linear-gradient(135deg, var(--grad-cols));
-    border-color:transparent;
-  }
-  .cal-day.has-shift.today{box-shadow:0 0 0 3px var(--accent)}
+  .cal-day.multi{background:linear-gradient(135deg,var(--grad-cols));border-color:transparent}
 
   .emp-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .emp-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700}
   .emp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 
-  /* Таблица штрафов */
   .table-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
   th{text-align:left;padding:10px 8px;color:var(--muted);border-bottom:2px solid var(--border);white-space:nowrap;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
@@ -117,7 +95,6 @@
   .badge.no{background:rgba(239,68,68,.15);color:var(--bad)}
   .badge.warn{background:rgba(245,158,11,.15);color:var(--warn)}
 
-  /* Зарплата */
   .salary-emp-block{border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px;transition:.25s}
   .salary-emp-block:hover{box-shadow:var(--shadow-hover)}
   .salary-emp-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
@@ -137,7 +114,6 @@
   .line.total{font-weight:800;border-top:2px solid var(--border);margin-top:7px;padding-top:9px;font-size:15px}
   .minus{color:var(--bad)}.plus{color:var(--ok)}
 
-  /* Модалка */
   .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:99;backdrop-filter:blur(3px);animation:fadeIn .15s ease}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   .modal.open{display:flex}
@@ -188,7 +164,7 @@
 <div class="hero">
   <div>
     <h1>💰 Учет заработной платы</h1>
-    <p>Смены · Штрафы · Выплаты · Сотрудники</p>
+    <p>Смены · Штрафы · Бонусы · Выплаты · Сотрудники</p>
   </div>
   <button class="theme-btn" id="themeToggle" title="Сменить тему">🌙</button>
 </div>
@@ -196,6 +172,7 @@
 <div class="tabs">
   <div class="tab active" id="tabBtnCalendar">📅 Календарь</div>
   <div class="tab" id="tabBtnFines">⚠️ Штрафы</div>
+  <div class="tab" id="tabBtnBonuses">🎁 Бонусы</div>
   <div class="tab" id="tabBtnSalary">💵 Зарплата</div>
   <div class="tab" id="tabBtnEmployees">👥 Сотрудники</div>
 </div>
@@ -221,6 +198,20 @@
     <table>
       <thead><tr><th>Сотрудник</th><th>Дата</th><th>ШК</th><th>Сумма</th><th>Причина</th><th>Тикет</th><th>Оспорен</th><th>Статус</th><th></th></tr></thead>
       <tbody id="finesBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== БОНУСЫ ===== -->
+<div id="panelBonuses" class="card hidden">
+  <h2>🎁 Бонусы
+    <select id="bonusesEmpFilter" style="font-size:13px"></select>
+    <button id="addBonusBtn" style="margin-left:auto">+ Добавить</button>
+  </h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Сотрудник</th><th>Дата</th><th>Сумма</th><th>Причина</th><th>Оспорен</th><th>Статус</th><th></th></tr></thead>
+      <tbody id="bonusesBody"></tbody>
     </table>
   </div>
 </div>
@@ -259,6 +250,24 @@
     <div style="text-align:right;margin-top:16px">
       <button class="ghost" id="cancelFine">Отмена</button>
       <button id="saveFine">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== МОДАЛКА БОНУСА ===== -->
+<div class="modal" id="bonusModal">
+  <div class="modal-box">
+    <h3>Новый бонус</h3>
+    <div class="field"><label>Сотрудник</label><select id="bEmp"></select></div>
+    <div class="field"><label>Дата</label><input type="date" id="bDate"></div>
+    <div class="field"><label>Сумма (₽)</label><input type="number" id="bAmount" min="0" step="50"></div>
+    <div class="field"><label>Причина</label><input type="text" id="bReason" placeholder="Например: премия"></div>
+    <div class="field"><label>Оспорен?</label>
+      <select id="bDispute"><option value="no">Нет</option><option value="yes">Да</option></select>
+    </div>
+    <div style="text-align:right;margin-top:16px">
+      <button class="ghost" id="cancelBonus">Отмена</button>
+      <button id="saveBonus">Сохранить</button>
     </div>
   </div>
 </div>
@@ -310,6 +319,7 @@
     employees: loadJSON('wu_employees', null),
     shifts:    loadJSON('wu_shifts', {}),
     fines:     loadJSON('wu_fines', []),
+    bonuses:   loadJSON('wu_bonuses', []),
     theme:     ls.get('wu_theme') || 'light'
   };
 
@@ -326,6 +336,9 @@
     for(var i=0;i<store.fines.length;i++){
       if(!store.fines[i].empId) store.fines[i].empId = store.employees[0].id;
     }
+    for(var j=0;j<store.bonuses.length;j++){
+      if(!store.bonuses[j].empId) store.bonuses[j].empId = store.employees[0].id;
+    }
     save();
   })();
 
@@ -333,6 +346,7 @@
     ls.set('wu_employees', JSON.stringify(store.employees));
     ls.set('wu_shifts', JSON.stringify(store.shifts));
     ls.set('wu_fines', JSON.stringify(store.fines));
+    ls.set('wu_bonuses', JSON.stringify(store.bonuses));
     ls.set('wu_theme', store.theme);
   }
 
@@ -349,6 +363,13 @@
     var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16);
     return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
   }
+  function darken(hex, amount){
+    if(!hex || hex[0] !== '#') return '#64748b';
+    var r = Math.max(0, parseInt(hex.substr(1,2),16) - amount);
+    var g = Math.max(0, parseInt(hex.substr(3,2),16) - amount);
+    var b = Math.max(0, parseInt(hex.substr(5,2),16) - amount);
+    return '#' + [r,g,b].map(function(x){ var s = x.toString(16); return s.length===1?'0'+s:s; }).join('');
+  }
   function findEmp(id){
     for(var i=0;i<store.employees.length;i++) if(store.employees[i].id === id) return store.employees[i];
     return null;
@@ -358,13 +379,6 @@
     var p = name.trim().split(/\s+/);
     if(p.length >= 2) return (p[0][0] + p[1][0]).toUpperCase();
     return name.substr(0,2).toUpperCase();
-  }
-  // затемнить цвет для читаемости белого текста
-  function darken(hex, amount){
-    if(!hex || hex[0] !== '#') return '#64748b';
-    var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16);
-    r = Math.max(0, r - amount); g = Math.max(0, g - amount); b = Math.max(0, b - amount);
-    return '#' + [r,g,b].map(function(x){ var s = x.toString(16); return s.length===1?'0'+s:s; }).join('');
   }
 
   function applyTheme(){
@@ -412,7 +426,6 @@
       el.className = 'cal-day' + (other ? ' other' : '');
       if(key === todayStr()) el.className += ' today';
 
-      // собираем сотрудников на этот день
       var dayData = store.shifts[key] || {};
       var empsOnDay = [];
       for(var eid in dayData){
@@ -420,10 +433,9 @@
         if(emp) empsOnDay.push({ emp:emp, st:dayData[eid] });
       }
 
-      // заливка всей ячейки
       if(empsOnDay.length === 1){
         el.classList.add('has-shift', 'single');
-        var col = darken(empsOnDay[0].emp.color, 30); // чуть темнее — белый текст читается
+        var col = darken(empsOnDay[0].emp.color, 30);
         el.style.setProperty('--shift-color', col);
       } else if(empsOnDay.length > 1){
         el.classList.add('has-shift', 'multi');
@@ -473,7 +485,6 @@
     }
   }
 
-  // ---------- Модалка дня ----------
   var dayModal = document.getElementById('dayModal');
   function openDayModal(key){
     var parts = key.split('-');
@@ -697,6 +708,79 @@
     save(); fineModal.className = 'modal'; renderFines(); renderSalary();
   };
 
+  // ---------- Бонусы ----------
+  function renderBonuses(){
+    var filterSel = document.getElementById('bonusesEmpFilter');
+    fillEmpSelect(filterSel, true);
+    if(!filterSel.value) filterSel.value = '__all__';
+    var activeFilter = filterSel.value;
+
+    var body = document.getElementById('bonusesBody');
+    body.innerHTML = '';
+    var list = store.bonuses.filter(function(b){
+      return activeFilter === '__all__' || b.empId === activeFilter;
+    });
+    if(!list.length){
+      body.innerHTML = '<tr><td colspan="7" class="empty">Бонусов пока нет</td></tr>';
+      return;
+    }
+    list.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+    for(var i=0;i<list.length;i++){
+      var b = list[i];
+      var emp = findEmp(b.empId);
+      var color = emp ? emp.color : '#64748b';
+      var tr = document.createElement('tr');
+      var stText = b.dispute === 'yes' ? 'Оспорен' : 'Начислен';
+      var stCls  = b.dispute === 'yes' ? 'warn' : 'yes';
+      var p = b.date.split('-');
+      var niceDate = p[2] + '.' + p[1] + '.' + p[0];
+      tr.innerHTML =
+        '<td data-label="Сотрудник"><span style="display:inline-flex;align-items:center;gap:6px"><span class="emp-dot" style="background:' + color + '"></span><b>' + (emp ? emp.name : '—') + '</b></span></td>' +
+        '<td data-label="Дата">' + niceDate + '</td>' +
+        '<td data-label="Сумма"><b style="color:var(--ok)">+' + fmt(b.amount) + '</b></td>' +
+        '<td data-label="Причина">' + (b.reason || '—') + '</td>' +
+        '<td data-label="Оспорен"><span class="badge ' + (b.dispute==='yes'?'warn':'yes') + '">' + (b.dispute==='yes'?'Да':'Нет') + '</span></td>' +
+        '<td data-label="Статус"><span class="badge ' + stCls + '">' + stText + '</span></td>' +
+        '<td style="text-align:right"><button class="danger" data-id="' + b.id + '">✕</button></td>';
+      body.appendChild(tr);
+    }
+    var btns = body.querySelectorAll('button.danger');
+    for(var j=0;j<btns.length;j++){
+      btns[j].onclick = function(){
+        var id = this.getAttribute('data-id');
+        store.bonuses = store.bonuses.filter(function(x){ return x.id !== id; });
+        save(); renderBonuses(); renderSalary();
+      };
+    }
+  }
+  document.getElementById('bonusesEmpFilter').onchange = renderBonuses;
+
+  var bonusModal = document.getElementById('bonusModal');
+  document.getElementById('addBonusBtn').onclick = function(){
+    fillEmpSelect(document.getElementById('bEmp'), false);
+    document.getElementById('bDate').value = todayStr();
+    document.getElementById('bAmount').value = '';
+    document.getElementById('bReason').value = '';
+    document.getElementById('bDispute').value = 'no';
+    bonusModal.className = 'modal open';
+  };
+  document.getElementById('cancelBonus').onclick = function(){ bonusModal.className = 'modal'; };
+  bonusModal.onclick = function(e){ if(e.target === bonusModal) bonusModal.className = 'modal'; };
+  document.getElementById('saveBonus').onclick = function(){
+    var amount = Number(document.getElementById('bAmount').value);
+    var date = document.getElementById('bDate').value;
+    var empId = document.getElementById('bEmp').value;
+    if(!amount || !date || !empId){ alert('Укажите сотрудника, дату и сумму'); return; }
+    store.bonuses.push({
+      id: String(Date.now()) + '_' + Math.floor(Math.random()*1000),
+      empId: empId, date: date,
+      amount: amount,
+      reason: document.getElementById('bReason').value.trim(),
+      dispute: document.getElementById('bDispute').value
+    });
+    save(); bonusModal.className = 'modal'; renderBonuses(); renderSalary();
+  };
+
   // ---------- Зарплата ----------
   var salaryMonth = document.getElementById('salaryMonth');
   var now = new Date();
@@ -721,6 +805,20 @@
       if(Number(p[0]) === y && (Number(p[1])-1) === m){
         var day = Number(p[2]);
         if(day >= from && day <= to) res.push(f);
+      }
+    }
+    return res;
+  }
+  function bonusesFor(empId, y, m, from, to){
+    var res = [];
+    for(var i=0;i<store.bonuses.length;i++){
+      var b = store.bonuses[i];
+      if(b.dispute === 'yes') continue;
+      if(b.empId !== empId) continue;
+      var p = b.date.split('-');
+      if(Number(p[0]) === y && (Number(p[1])-1) === m){
+        var day = Number(p[2]);
+        if(day >= from && day <= to) res.push(b);
       }
     }
     return res;
@@ -751,11 +849,13 @@
         var shifts = workedFor(emp.id, y, m, p.from, p.to);
         var gross = shifts * emp.rate;
         var fines = finesFor(emp.id, y, m, p.from, p.to);
-        var fsum = 0;
+        var bonuses = bonusesFor(emp.id, y, m, p.from, p.to);
+        var fsum = 0, bsum = 0;
         for(var j=0;j<fines.length;j++) fsum += fines[j].amount;
-        var net = gross - fsum;
+        for(var k2=0;k2<bonuses.length;k2++) bsum += bonuses[k2].amount;
+        var net = gross + bsum - fsum;
         empTotal += net;
-        periodData.push({ p:p, shifts:shifts, gross:gross, fines:fines, fsum:fsum, net:net });
+        periodData.push({ p:p, shifts:shifts, gross:gross, fines:fines, fsum:fsum, bonuses:bonuses, bsum:bsum, net:net });
       }
       blocks.push({ emp:emp, total:empTotal, periods:periodData });
     }
@@ -797,11 +897,22 @@
           }
           fineList = '<div style="font-size:12px;color:var(--muted);margin-top:6px">' + items.join('<br>') + '</div>';
         }
+        var bonusList = '';
+        if(pd.bonuses.length){
+          var bitems = [];
+          for(var k3=0;k3<pd.bonuses.length;k3++){
+            var bn = pd.bonuses[k3];
+            bitems.push('• ' + bn.date.split('-')[2] + '.' + pad(m+1) + ' — ' + fmt(bn.amount) + (bn.reason ? ' ('+bn.reason+')' : ''));
+          }
+          bonusList = '<div style="font-size:12px;color:var(--ok);margin-top:6px">' + bitems.join('<br>') + '</div>';
+        }
         periodsHTML +=
           '<div class="period">' +
             '<h3>' + pd.p.name + ' <small style="color:var(--muted);font-weight:400">(' + pd.p.from + '–' + pd.p.to + ')</small></h3>' +
             '<div class="line"><span>Отработано смен</span><b>' + pd.shifts + '</b></div>' +
             '<div class="line"><span>Начислено</span><span class="plus">+ ' + fmt(pd.gross) + '</span></div>' +
+            '<div class="line"><span>Бонусы (' + pd.bonuses.length + ')</span><span class="plus">+ ' + fmt(pd.bsum) + '</span></div>' +
+            bonusList +
             '<div class="line"><span>Штрафы (' + pd.fines.length + ')</span><span class="minus">− ' + fmt(pd.fsum) + '</span></div>' +
             fineList +
             '<div class="line total"><span>К выплате</span><span>' + fmt(pd.net) + '</span></div>' +
@@ -818,6 +929,7 @@
   var tabs = [
     { btn:'tabBtnCalendar', panel:'panelCalendar', render: renderCalendar },
     { btn:'tabBtnFines',    panel:'panelFines',    render: renderFines    },
+    { btn:'tabBtnBonuses',  panel:'panelBonuses',  render: renderBonuses  },
     { btn:'tabBtnSalary',   panel:'panelSalary',   render: renderSalary   },
     { btn:'tabBtnEmployees',panel:'panelEmployees',render: renderEmployees}
   ];
@@ -835,7 +947,7 @@
   }
 
   function renderAll(){
-    renderCalendar(); renderFines(); renderSalary(); renderEmployees();
+    renderCalendar(); renderFines(); renderBonuses(); renderSalary(); renderEmployees();
   }
 
   applyTheme();
