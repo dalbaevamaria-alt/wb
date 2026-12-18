@@ -25,137 +25,92 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
   body{background:var(--bg);color:var(--text);padding:16px;max-width:1150px;margin:0 auto;transition:background .3s,color .3s;min-height:100vh}
-
-  .hero{
-    background:var(--grad);color:#fff;border-radius:20px;padding:22px 24px;margin-bottom:20px;
-    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-    box-shadow:0 8px 30px rgba(79,124,255,.35);position:relative;overflow:hidden;
-  }
+  .hero{background:var(--grad);color:#fff;border-radius:20px;padding:22px 24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 8px 30px rgba(79,124,255,.35);position:relative;overflow:hidden}
   .hero::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
-  .hero::before{content:'';position:absolute;right:40px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
   .hero h1{font-size:24px;margin-bottom:3px;position:relative;z-index:1}
   .hero p{font-size:14px;opacity:.9;position:relative;z-index:1}
-  .theme-btn{
-    background:rgba(255,255,255,.22);color:#fff;font-size:20px;padding:10px 14px;border-radius:14px;line-height:1;
-    border:none;cursor:pointer;position:relative;z-index:1;backdrop-filter:blur(4px);transition:.2s
-  }
-  .theme-btn:hover{background:rgba(255,255,255,.35);transform:scale(1.05)}
-
-  .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px;transition:background .3s,box-shadow .3s;border:1px solid var(--border);animation:fadeUp .25s ease}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .hero-btns{display:flex;gap:8px;align-items:center;position:relative;z-index:1}
+  .theme-btn, .admin-btn{background:rgba(255,255,255,.22);color:#fff;font-size:16px;padding:10px 14px;border-radius:14px;line-height:1;border:none;cursor:pointer;backdrop-filter:blur(4px);transition:.2s;font-weight:700}
+  .admin-btn.on{background:rgba(255,255,255,.45)}
+  .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px;border:1px solid var(--border)}
   h2{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
   button{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:600;transition:.18s}
-  button:hover{background:var(--accent2);box-shadow:0 4px 12px rgba(79,124,255,.35)}
-  button:active{transform:scale(.97)}
   button.ghost{background:var(--hover);color:var(--accent2)}
-  button.ghost:hover{background:var(--border)}
   button.danger{background:rgba(239,68,68,.14);color:var(--bad)}
-  button.danger:hover{background:rgba(239,68,68,.25);box-shadow:0 4px 12px rgba(239,68,68,.25)}
-  input,select{padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:14px;background:var(--input-bg);color:var(--text);transition:border-color .2s,background .3s}
-  input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,124,255,.15)}
-
+  input,select{padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:14px;background:var(--input-bg);color:var(--text)}
   .tabs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:2px}
-  .tab{padding:10px 18px;border-radius:12px;background:var(--card);border:1px solid var(--border);cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0;transition:.2s}
-  .tab:hover{border-color:var(--accent);color:var(--accent)}
-  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 14px rgba(79,124,255,.3)}
+  .tab{padding:10px 18px;border-radius:12px;background:var(--card);border:1px solid var(--border);cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
   .hidden{display:none}
-
   .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .cal-head .month{font-size:19px;font-weight:800}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-  .cal-dow{text-align:center;font-size:11px;color:var(--muted);font-weight:700;padding:6px 0;text-transform:uppercase;letter-spacing:.4px}
-  .cal-day{min-height:92px;border:1px solid var(--border);border-radius:12px;padding:5px;cursor:pointer;background:var(--card);font-size:13px;transition:.18s;position:relative;overflow:hidden;display:flex;flex-direction:column}
-  .cal-day:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(79,124,255,.15)}
+  .cal-dow{text-align:center;font-size:11px;color:var(--muted);font-weight:700;padding:6px 0;text-transform:uppercase}
+  .cal-day{min-height:92px;border:1px solid var(--border);border-radius:12px;padding:5px;cursor:pointer;background:var(--card);font-size:13px;position:relative;overflow:hidden;display:flex;flex-direction:column}
   .cal-day.other{opacity:.3;cursor:default}
-  .cal-day.other:hover{transform:none;box-shadow:none;border-color:var(--border)}
   .cal-day.today{box-shadow:0 0 0 2px var(--accent)}
   .cal-day .num{font-weight:800;font-size:13px;position:relative;z-index:2;line-height:1}
   .cal-day .pay{position:absolute;right:6px;top:5px;color:var(--warn);font-size:12px;font-weight:800;z-index:2}
   .cal-day .emp-list{margin-top:4px;display:flex;flex-direction:column;gap:2px;position:relative;z-index:2}
   .cal-day .emp{font-size:11px;font-weight:800;padding:2px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.9);color:#0f172a;line-height:1.25}
   [data-theme="dark"] .cal-day .emp{background:rgba(15,23,42,.75);color:#fff}
-  .cal-day .emp .st{display:inline-block;font-size:9px;margin-left:3px;opacity:.85}
   .cal-day.has-shift{color:#fff}
   .cal-day.has-shift .num,.cal-day.has-shift .pay{color:#fff}
   .cal-day.has-shift .emp{background:rgba(255,255,255,.22);color:#fff}
   .cal-day.single{background:var(--shift-color);border-color:var(--shift-color)}
   .cal-day.multi{background:linear-gradient(135deg,var(--grad-cols));border-color:transparent}
-
   .emp-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .emp-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700}
   .emp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-
   .table-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
-  th{text-align:left;padding:10px 8px;color:var(--muted);border-bottom:2px solid var(--border);white-space:nowrap;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+  th{text-align:left;padding:10px 8px;color:var(--muted);border-bottom:2px solid var(--border);white-space:nowrap;font-weight:700;font-size:12px;text-transform:uppercase}
   td{padding:10px 8px;border-bottom:1px solid var(--border)}
-  tr:last-child td{border-bottom:none}
-  .badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+  .badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
   .badge.yes{background:rgba(16,185,129,.15);color:var(--ok)}
   .badge.no{background:rgba(239,68,68,.15);color:var(--bad)}
   .badge.warn{background:rgba(245,158,11,.15);color:var(--warn)}
-
-  .salary-emp-block{border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px;transition:.25s}
-  .salary-emp-block:hover{box-shadow:var(--shadow-hover)}
+  .salary-emp-block{border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px}
   .salary-emp-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-  .salary-emp-header .av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;flex-shrink:0}
-  .salary-emp-header .info{flex:1;min-width:0}
+  .salary-emp-header .av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
   .salary-emp-header .nm{font-weight:800;font-size:17px}
-  .salary-emp-header .rt{font-size:13px;color:var(--muted);margin-top:2px}
-  .salary-emp-header .total-net{text-align:right}
-  .salary-emp-header .total-net .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;font-weight:700}
-  .salary-emp-header .total-net .val{font-size:20px;font-weight:800;color:var(--ok);margin-top:2px}
-  .salary-emp-header .total-net .val.neg{color:var(--bad)}
-
+  .salary-emp-header .rt{font-size:13px;color:var(--muted)}
+  .salary-emp-header .total-net{text-align:right;margin-left:auto}
+  .salary-emp-header .total-net .val{font-size:20px;font-weight:800;color:var(--ok)}
   .periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-  .period{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--hover);transition:.2s}
+  .period{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--hover)}
   .period h3{font-size:14px;margin-bottom:9px;color:var(--accent2);font-weight:700}
   .line{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
-  .line.total{font-weight:800;border-top:2px solid var(--border);margin-top:7px;padding-top:9px;font-size:15px}
+  .line.total{font-weight:800;border-top:2px solid var(--border);margin-top:7px;padding-top:9px}
   .minus{color:var(--bad)}.plus{color:var(--ok)}
-
-  .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:99;backdrop-filter:blur(3px);animation:fadeIn .15s ease}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
   .modal.open{display:flex}
-  .modal-box{background:var(--card);border-radius:18px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .18s ease}
-  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-box{background:var(--card);border-radius:18px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
   .modal-box h3{font-size:18px;margin-bottom:16px;font-weight:800}
   .field{margin-bottom:12px}
-  .field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+  .field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px;text-transform:uppercase}
   .field input,.field select{width:100%}
-  .empty{color:var(--muted);text-align:center;padding:16px;font-size:14px}
+  .empty{color:var(--muted);text-align:center;padding:16px}
   .emp-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-  .emp-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;transition:.2s}
-  .emp-item:hover{border-color:var(--accent)}
-  .emp-item .emp-dot{width:15px;height:15px}
+  .emp-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px}
   .emp-item .nm{flex:1;font-weight:700}
-  .emp-item .rt{font-size:12px;color:var(--muted)}
   .emp-item button{padding:6px 10px;font-size:12px}
-
+  .admin-only{display:none}
+  body.is-admin .admin-only{display:inline-flex}
   @media (max-width: 640px){
     body{padding:10px}
     .hero{padding:18px;border-radius:16px}
     .hero h1{font-size:19px}
-    .card{padding:14px;border-radius:14px}
-    .cal-day{min-height:70px;padding:4px;border-radius:10px}
-    .cal-day .num{font-size:12px}
-    .cal-day .emp{font-size:10px;padding:1px 4px}
-    .cal-day .emp .st{font-size:8px}
-    .cal-dow{font-size:10px}
-    .tabs{gap:6px}
-    .tab{padding:9px 13px;font-size:13px}
-    .salary-emp-block{padding:14px}
-    .salary-emp-header .nm{font-size:15px}
-    .salary-emp-header .total-net .val{font-size:17px}
+    .card{padding:14px}
+    .cal-day{min-height:70px;padding:4px}
+    .cal-day .emp{font-size:10px}
     .periods{grid-template-columns:1fr}
     table{min-width:0}
     thead{display:none}
     table,tbody,tr,td{display:block;width:100%}
     tr{border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px}
-    td{border:none;padding:5px 4px;display:flex;justify-content:space-between;gap:10px}
+    td{border:none;padding:5px 4px;display:flex;justify-content:space-between}
     td:before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:12px}
-    td:last-child{justify-content:flex-end}
-    td.empty:before{content:''}
   }
 </style>
 </head>
@@ -166,18 +121,20 @@
     <h1>💰 Учет заработной платы</h1>
     <p>Смены · Штрафы · Бонусы · Выплаты · Сотрудники</p>
   </div>
-  <button class="theme-btn" id="themeToggle" title="Сменить тему">🌙</button>
+  <div class="hero-btns">
+    <button class="admin-btn" id="adminBtn">🔒 Админ</button>
+    <button class="theme-btn" id="themeToggle">🌙</button>
+  </div>
 </div>
 
 <div class="tabs">
   <div class="tab active" id="tabBtnCalendar">📅 Календарь</div>
   <div class="tab" id="tabBtnFines">⚠️ Штрафы</div>
-  <div class="tab" id="tabBtnBonuses">🎁 Бонусы</div>
+  <div class="tab" id="tabBtnBonuses">🎁 Пополнения</div>
   <div class="tab" id="tabBtnSalary">💵 Зарплата</div>
   <div class="tab" id="tabBtnEmployees">👥 Сотрудники</div>
 </div>
 
-<!-- ===== КАЛЕНДАРЬ ===== -->
 <div id="panelCalendar" class="card">
   <div class="cal-head">
     <button class="ghost" id="prevMonth">←</button>
@@ -188,12 +145,8 @@
   <div class="emp-legend" id="empLegend"></div>
 </div>
 
-<!-- ===== ШТРАФЫ ===== -->
 <div id="panelFines" class="card hidden">
-  <h2>⚠️ Штрафы
-    <select id="finesEmpFilter" style="font-size:13px"></select>
-    <button id="addFineBtn" style="margin-left:auto">+ Добавить</button>
-  </h2>
+  <h2>⚠️ Штрафы <select id="finesEmpFilter"></select> <button id="addFineBtn" class="admin-only" style="margin-left:auto">+ Добавить</button></h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Сотрудник</th><th>Дата</th><th>ШК</th><th>Сумма</th><th>Причина</th><th>Тикет</th><th>Оспорен</th><th>Статус</th><th></th></tr></thead>
@@ -202,12 +155,8 @@
   </div>
 </div>
 
-<!-- ===== БОНУСЫ ===== -->
 <div id="panelBonuses" class="card hidden">
-  <h2>🎁 Бонусы
-    <select id="bonusesEmpFilter" style="font-size:13px"></select>
-    <button id="addBonusBtn" style="margin-left:auto">+ Добавить</button>
-  </h2>
+  <h2>🎁 Пополнения <select id="bonusesEmpFilter"></select> <button id="addBonusBtn" class="admin-only" style="margin-left:auto">+ Добавить</button></h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Сотрудник</th><th>Дата</th><th>Сумма</th><th>Причина</th><th>Оспорен</th><th>Статус</th><th></th></tr></thead>
@@ -216,138 +165,65 @@
   </div>
 </div>
 
-<!-- ===== ЗАРПЛАТА ===== -->
 <div id="panelSalary" class="card hidden">
   <h2>💵 Расчет зарплаты</h2>
-  <div style="margin-bottom:18px">
-    <label style="display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px">Месяц</label>
-    <input type="month" id="salaryMonth">
-  </div>
+  <div style="margin-bottom:18px"><label style="display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px">Месяц</label><input type="month" id="salaryMonth"></div>
   <div id="salaryContainer"></div>
 </div>
 
-<!-- ===== СОТРУДНИКИ ===== -->
 <div id="panelEmployees" class="card hidden">
-  <h2>👥 Сотрудники <button id="addEmpBtn" style="margin-left:auto">+ Добавить</button></h2>
+  <h2>👥 Сотрудники <button id="addEmpBtn" class="admin-only" style="margin-left:auto">+ Добавить</button></h2>
   <div class="emp-list" id="empList"></div>
 </div>
 
-<!-- ===== МОДАЛКА ШТРАФА ===== -->
-<div class="modal" id="fineModal">
-  <div class="modal-box">
-    <h3>Новый штраф</h3>
-    <div class="field"><label>Сотрудник</label><select id="fEmp"></select></div>
-    <div class="field"><label>Дата</label><input type="date" id="fDate"></div>
-    <div class="field"><label>ШК (номер/код)</label><input type="text" id="fShk" placeholder="Например: SHK-001"></div>
-    <div class="field"><label>Сумма (₽)</label><input type="number" id="fAmount" min="0" step="50"></div>
-    <div class="field"><label>Причина</label><input type="text" id="fReason"></div>
-    <div class="field"><label>Создан тикет?</label>
-      <select id="fTicket"><option value="yes">Да</option><option value="no">Нет</option></select>
-    </div>
-    <div class="field"><label>Оспорен?</label>
-      <select id="fDispute"><option value="no">Нет</option><option value="yes">Да</option></select>
-    </div>
-    <div style="text-align:right;margin-top:16px">
-      <button class="ghost" id="cancelFine">Отмена</button>
-      <button id="saveFine">Сохранить</button>
-    </div>
-  </div>
-</div>
+<div class="modal" id="fineModal"><div class="modal-box"><h3>Новый штраф</h3><div class="field"><label>Сотрудник</label><select id="fEmp"></select></div><div class="field"><label>Дата</label><input type="date" id="fDate"></div><div class="field"><label>ШК</label><input type="text" id="fShk"></div><div class="field"><label>Сумма</label><input type="number" id="fAmount"></div><div class="field"><label>Причина</label><input type="text" id="fReason"></div><div class="field"><label>Тикет?</label><select id="fTicket"><option value="yes">Да</option><option value="no">Нет</option></select></div><div class="field"><label>Оспорен?</label><select id="fDispute"><option value="no">Нет</option><option value="yes">Да</option></select></div><div style="text-align:right"><button class="ghost" id="cancelFine">Отмена</button> <button id="saveFine">Сохранить</button></div></div></div>
 
-<!-- ===== МОДАЛКА БОНУСА ===== -->
-<div class="modal" id="bonusModal">
-  <div class="modal-box">
-    <h3>Новый бонус</h3>
-    <div class="field"><label>Сотрудник</label><select id="bEmp"></select></div>
-    <div class="field"><label>Дата</label><input type="date" id="bDate"></div>
-    <div class="field"><label>Сумма (₽)</label><input type="number" id="bAmount" min="0" step="50"></div>
-    <div class="field"><label>Причина</label><input type="text" id="bReason" placeholder="Например: премия"></div>
-    <div class="field"><label>Оспорен?</label>
-      <select id="bDispute"><option value="no">Нет</option><option value="yes">Да</option></select>
-    </div>
-    <div style="text-align:right;margin-top:16px">
-      <button class="ghost" id="cancelBonus">Отмена</button>
-      <button id="saveBonus">Сохранить</button>
-    </div>
-  </div>
-</div>
+<div class="modal" id="bonusModal"><div class="modal-box"><h3>Новый бонус</h3><div class="field"><label>Сотрудник</label><select id="bEmp"></select></div><div class="field"><label>Дата</label><input type="date" id="bDate"></div><div class="field"><label>Сумма</label><input type="number" id="bAmount"></div><div class="field"><label>Причина</label><input type="text" id="bReason"></div><div class="field"><label>Оспорен?</label><select id="bDispute"><option value="no">Нет</option><option value="yes">Да</option></select></div><div style="text-align:right"><button class="ghost" id="cancelBonus">Отмена</button> <button id="saveBonus">Сохранить</button></div></div></div>
 
-<!-- ===== МОДАЛКА СОТРУДНИКА ===== -->
-<div class="modal" id="empModal">
-  <div class="modal-box">
-    <h3 id="empModalTitle">Сотрудник</h3>
-    <div class="field"><label>Имя</label><input type="text" id="eName" placeholder="Например: Иван"></div>
-    <div class="field"><label>Ставка за смену (₽)</label><input type="number" id="eRate" min="0" step="100"></div>
-    <div class="field"><label>Цвет</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap" id="eColors"></div>
-    </div>
-    <div style="text-align:right;margin-top:16px">
-      <button class="ghost" id="cancelEmp">Отмена</button>
-      <button id="saveEmp">Сохранить</button>
-    </div>
-  </div>
-</div>
+<div class="modal" id="empModal"><div class="modal-box"><h3 id="empModalTitle">Сотрудник</h3><div class="field"><label>Имя</label><input type="text" id="eName"></div><div class="field"><label>Ставка (₽)</label><input type="number" id="eRate"></div><div class="field"><label>Цвет</label><div style="display:flex;gap:8px;flex-wrap:wrap" id="eColors"></div></div><div style="text-align:right"><button class="ghost" id="cancelEmp">Отмена</button> <button id="saveEmp">Сохранить</button></div></div></div>
 
-<!-- ===== МОДАЛКА ДНЯ ===== -->
-<div class="modal" id="dayModal">
-  <div class="modal-box">
-    <h3 id="dayModalTitle">Кто работает?</h3>
-    <div id="dayModalList" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div style="text-align:right;margin-top:16px">
-      <button class="ghost" id="cancelDay">Закрыть</button>
-    </div>
-  </div>
-</div>
+<div class="modal" id="dayModal"><div class="modal-box"><h3 id="dayModalTitle">Кто работает?</h3><div id="dayModalList" style="display:flex;flex-direction:column;gap:8px"></div><div style="text-align:right"><button class="ghost" id="cancelDay">Закрыть</button></div></div></div>
 
+<div class="modal" id="adminModal"><div class="modal-box"><h3>Вход админа</h3><div class="field"><label>Пароль</label><input type="password" id="adminPass"></div><div style="text-align:right"><button class="ghost" id="cancelAdmin">Отмена</button> <button id="loginAdmin">Войти</button></div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <script>
 (function(){
   "use strict";
 
-  var memory = {};
-  var ls = {
-    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return memory[k] || null; } },
-    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){ memory[k] = v; } }
+  var ADMIN_PASS = 'admin123';
+  var firebaseConfig = {
+    apiKey: "AIzaSyBaIeIJ-7H1FPj3hC6nw71_I6dzjClneNU",
+    authDomain: "wbbb-361ae.firebaseapp.com",
+    databaseURL: "https://wbbb-361ae-default-rtdb.firebaseio.com",
+    projectId: "wbbb-361ae",
+    storageBucket: "wbbb-361ae.firebasestorage.app",
+    messagingSenderId: "64899202357",
+    appId: "1:64899202357:web:0784c9b869b4df7e8c607c"
   };
-  function loadJSON(key, def){
-    var raw = ls.get(key); if(!raw) return def;
-    try { return JSON.parse(raw); } catch(e){ return def; }
-  }
 
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+  var rootRef = db.ref('wu');
   var PALETTE = ['#4f7cff','#ef4444','#10b981','#f59e0b','#8b5cf6','#ec4899','#06b6d4','#84cc16','#f97316','#6366f1'];
+  var store = { employees: [], shifts: {}, fines: [], bonuses: [], theme: localStorage.getItem('wu_theme') || 'light' };
+  var isAdmin = false;
 
-  var store = {
-    employees: loadJSON('wu_employees', null),
-    shifts:    loadJSON('wu_shifts', {}),
-    fines:     loadJSON('wu_fines', []),
-    bonuses:   loadJSON('wu_bonuses', []),
-    theme:     ls.get('wu_theme') || 'light'
-  };
+  function saveEmployees(){ rootRef.child('employees').set(store.employees); }
+  function saveShifts(){ rootRef.child('shifts').set(store.shifts); }
+  function saveFines(){ rootRef.child('fines').set(store.fines); }
+  function saveBonuses(){ rootRef.child('bonuses').set(store.bonuses); }
 
-  (function migrate(){
-    if(!store.employees || !store.employees.length){
-      store.employees = [{ id:'e1', name:'Сотрудник 1', color:PALETTE[0], rate:2500 }];
-    }
-    for(var k in store.shifts){
-      if(typeof store.shifts[k] === 'string'){
-        var st = store.shifts[k];
-        store.shifts[k] = {}; store.shifts[k][store.employees[0].id] = st;
-      }
-    }
-    for(var i=0;i<store.fines.length;i++){
-      if(!store.fines[i].empId) store.fines[i].empId = store.employees[0].id;
-    }
-    for(var j=0;j<store.bonuses.length;j++){
-      if(!store.bonuses[j].empId) store.bonuses[j].empId = store.employees[0].id;
-    }
-    save();
-  })();
-
-  function save(){
-    ls.set('wu_employees', JSON.stringify(store.employees));
-    ls.set('wu_shifts', JSON.stringify(store.shifts));
-    ls.set('wu_fines', JSON.stringify(store.fines));
-    ls.set('wu_bonuses', JSON.stringify(store.bonuses));
-    ls.set('wu_theme', store.theme);
+  function loadAll(){
+    rootRef.on('value', function(snap){
+      var data = snap.val() || {};
+      store.employees = data.employees || [];
+      store.shifts = data.shifts || {};
+      store.fines = data.fines || [];
+      store.bonuses = data.bonuses || [];
+      renderAll();
+    });
   }
 
   function pad(n){ return n < 10 ? '0'+n : ''+n; }
@@ -358,28 +234,10 @@
   function isPayday(d){ return d.getDate() === 10 || d.getDate() === lastDayOfMonth(d.getFullYear(), d.getMonth()); }
   var MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
   function monthName(d){ return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
-  function hexToRgba(hex, a){
-    if(!hex || hex[0] !== '#') return 'rgba(100,116,139,' + a + ')';
-    var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16);
-    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
-  }
-  function darken(hex, amount){
-    if(!hex || hex[0] !== '#') return '#64748b';
-    var r = Math.max(0, parseInt(hex.substr(1,2),16) - amount);
-    var g = Math.max(0, parseInt(hex.substr(3,2),16) - amount);
-    var b = Math.max(0, parseInt(hex.substr(5,2),16) - amount);
-    return '#' + [r,g,b].map(function(x){ var s = x.toString(16); return s.length===1?'0'+s:s; }).join('');
-  }
-  function findEmp(id){
-    for(var i=0;i<store.employees.length;i++) if(store.employees[i].id === id) return store.employees[i];
-    return null;
-  }
-  function initials(name){
-    if(!name) return '?';
-    var p = name.trim().split(/\s+/);
-    if(p.length >= 2) return (p[0][0] + p[1][0]).toUpperCase();
-    return name.substr(0,2).toUpperCase();
-  }
+  function hexToRgba(hex, a){ if(!hex) return 'rgba(100,116,139,'+a+')'; var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16); return 'rgba('+r+','+g+','+b+','+a+')'; }
+  function darken(hex, amt){ if(!hex) return '#64748b'; var r=Math.max(0,parseInt(hex.substr(1,2),16)-amt),g=Math.max(0,parseInt(hex.substr(3,2),16)-amt),b=Math.max(0,parseInt(hex.substr(5,2),16)-amt); return '#'+[r,g,b].map(function(x){return (x<16?'0':'')+x.toString(16);}).join(''); }
+  function findEmp(id){ for(var i=0;i<store.employees.length;i++) if(store.employees[i].id===id) return store.employees[i]; return null; }
+  function initials(name){ if(!name) return '?'; var p=name.trim().split(/\s+/); return p.length>=2?(p[0][0]+p[1][0]).toUpperCase():name.substr(0,2).toUpperCase(); }
 
   function applyTheme(){
     document.documentElement.setAttribute('data-theme', store.theme);
@@ -387,572 +245,292 @@
   }
   document.getElementById('themeToggle').onclick = function(){
     store.theme = store.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(); save();
+    localStorage.setItem('wu_theme', store.theme);
+    applyTheme();
   };
 
-  function autoStatus(){
-    var t = todayStr(), changed = false;
-    for(var k in store.shifts){
-      var day = store.shifts[k];
-      if(day && typeof day === 'object'){
-        for(var empId in day){
-          if(day[empId] === 'planned' && k < t){ day[empId] = 'worked'; changed = true; }
-        }
-      }
+  var adminModal = document.getElementById('adminModal');
+  var adminBtn = document.getElementById('adminBtn');
+  adminBtn.onclick = function(){
+    if(isAdmin){ if(confirm('Выйти?')) setAdmin(false); return; }
+    document.getElementById('adminPass').value = '';
+    adminModal.className = 'modal open';
+  };
+  document.getElementById('cancelAdmin').onclick = function(){ adminModal.className = 'modal'; };
+  document.getElementById('loginAdmin').onclick = function(){
+    if(document.getElementById('adminPass').value === ADMIN_PASS){ setAdmin(true); adminModal.className = 'modal'; }
+    else alert('Неверный пароль');
+  };
+  function setAdmin(on){
+    isAdmin = on;
+    document.body.classList.toggle('is-admin', on);
+    adminBtn.classList.toggle('on', on);
+    adminBtn.textContent = on ? '🔓 Админ' : '🔒 Админ';
+    if(on && !store.employees.length){
+      store.employees = [{ id:'e1', name:'Сотрудник 1', color:PALETTE[0], rate:2500 }];
+      saveEmployees();
     }
-    if(changed) save();
+    renderAll();
   }
-
-  // ---------- Календарь ----------
   var viewDate = new Date();
   function renderCalendar(){
-    autoStatus();
     var y = viewDate.getFullYear(), m = viewDate.getMonth();
     document.getElementById('monthLabel').textContent = monthName(viewDate);
-    var grid = document.getElementById('calGrid');
-    grid.innerHTML = '';
-    var dows = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-    for(var i=0;i<7;i++){
-      var d = document.createElement('div'); d.className='cal-dow'; d.textContent=dows[i]; grid.appendChild(d);
-    }
-    var first = new Date(y, m, 1);
-    var start = (first.getDay() + 6) % 7;
-    var daysInMonth = lastDayOfMonth(y, m);
-    var prevDays = lastDayOfMonth(y, m-1);
+    var grid = document.getElementById('calGrid'); grid.innerHTML = '';
+    ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(d){ var el=document.createElement('div'); el.className='cal-dow'; el.textContent=d; grid.appendChild(el); });
+    var start = (new Date(y, m, 1).getDay()+6)%7;
+    var daysInMonth = lastDayOfMonth(y, m), prevDays = lastDayOfMonth(y, m-1);
 
     function makeCell(date, other){
-      var key = iso(date);
-      var el = document.createElement('div');
-      el.className = 'cal-day' + (other ? ' other' : '');
-      if(key === todayStr()) el.className += ' today';
-
-      var dayData = store.shifts[key] || {};
-      var empsOnDay = [];
-      for(var eid in dayData){
-        var emp = findEmp(eid);
-        if(emp) empsOnDay.push({ emp:emp, st:dayData[eid] });
-      }
-
-      if(empsOnDay.length === 1){
-        el.classList.add('has-shift', 'single');
-        var col = darken(empsOnDay[0].emp.color, 30);
-        el.style.setProperty('--shift-color', col);
-      } else if(empsOnDay.length > 1){
-        el.classList.add('has-shift', 'multi');
-        var stops = [];
-        for(var s=0;s<empsOnDay.length;s++){
-          var c = darken(empsOnDay[s].emp.color, 25);
-          var fromPct = Math.round(s / empsOnDay.length * 100);
-          var toPct = Math.round((s+1) / empsOnDay.length * 100);
-          stops.push(c + ' ' + fromPct + '% ' + toPct + '%');
-        }
+      var key = iso(date), el = document.createElement('div');
+      el.className = 'cal-day' + (other?' other':'') + (key===todayStr()?' today':'');
+      var dayData = store.shifts[key] || {}, emps = [];
+      for(var eid in dayData){ var emp=findEmp(eid); if(emp) emps.push({emp:emp, st:dayData[eid]}); }
+      if(emps.length===1){ el.classList.add('has-shift','single'); el.style.setProperty('--shift-color', darken(emps[0].emp.color,30)); }
+      else if(emps.length>1){
+        el.classList.add('has-shift','multi');
+        var stops=[]; for(var s=0;s<emps.length;s++){ var c=darken(emps[s].emp.color,25); stops.push(c+' '+Math.round(s/emps.length*100)+'% '+Math.round((s+1)/emps.length*100)+'%'); }
         el.style.setProperty('--grad-cols', stops.join(', '));
       }
-
-      var html = '<span class="num">' + date.getDate() + '</span>';
+      var html = '<span class="num">'+date.getDate()+'</span>';
       if(!other && isPayday(date)) html += '<span class="pay">₽</span>';
-
-      if(empsOnDay.length){
-        html += '<div class="emp-list">';
-        for(var k=0;k<empsOnDay.length;k++){
-          var o = empsOnDay[k];
-          var mark = o.st === 'worked' ? '✓' : '•';
-          html += '<span class="emp" title="' + o.emp.name + '"><span class="st">' + mark + '</span> ' + o.emp.name + '</span>';
-        }
-        html += '</div>';
-      }
-
+      if(emps.length){ html += '<div class="emp-list">'; emps.forEach(function(o){ html += '<span class="emp">'+(o.st==='worked'?'✓ ':'• ')+o.emp.name+'</span>'; }); html += '</div>'; }
       el.innerHTML = html;
-      if(!other){ el.onclick = function(){ openDayModal(key); }; }
+      if(!other) el.onclick = function(){ openDayModal(key); };
       return el;
     }
-    var i;
-    for(i = start-1; i >= 0; i--) grid.appendChild(makeCell(new Date(y, m-1, prevDays - i), true));
-    for(i = 1; i <= daysInMonth; i++) grid.appendChild(makeCell(new Date(y, m, i), false));
-    var total = start + daysInMonth, tail = (7 - (total % 7)) % 7;
-    for(i = 1; i <= tail; i++) grid.appendChild(makeCell(new Date(y, m+1, i), true));
+    for(var i=start-1;i>=0;i--) grid.appendChild(makeCell(new Date(y,m-1,prevDays-i), true));
+    for(var i=1;i<=daysInMonth;i++) grid.appendChild(makeCell(new Date(y,m,i), false));
+    var tail = (7 - (start+daysInMonth)%7)%7;
+    for(var i=1;i<=tail;i++) grid.appendChild(makeCell(new Date(y,m+1,i), true));
 
-    var legend = document.getElementById('empLegend');
-    legend.innerHTML = '';
-    for(var e=0;e<store.employees.length;e++){
-      var emp = store.employees[e];
-      var chip = document.createElement('span');
-      chip.className = 'emp-chip';
-      chip.style.background = hexToRgba(emp.color, .15);
-      chip.style.color = emp.color;
-      chip.innerHTML = '<span class="emp-dot" style="background:' + emp.color + '"></span>' + emp.name + ' · ' + fmt(emp.rate) + '/смена';
+    var legend = document.getElementById('empLegend'); legend.innerHTML='';
+    store.employees.forEach(function(emp){
+      var chip = document.createElement('span'); chip.className='emp-chip';
+      chip.style.background = hexToRgba(emp.color,.15); chip.style.color = emp.color;
+      chip.innerHTML = '<span class="emp-dot" style="background:'+emp.color+'"></span>'+emp.name+' · '+fmt(emp.rate)+'/смена';
       legend.appendChild(chip);
-    }
+    });
   }
 
   var dayModal = document.getElementById('dayModal');
   function openDayModal(key){
-    var parts = key.split('-');
-    document.getElementById('dayModalTitle').textContent = 'Кто работает ' + parts[2] + '.' + parts[1] + '.' + parts[0] + '?';
-    var list = document.getElementById('dayModalList');
-    list.innerHTML = '';
-    var dayData = store.shifts[key] || {};
-    var t = todayStr();
-    for(var i=0;i<store.employees.length;i++){
-      (function(emp){
-        var cur = dayData[emp.id];
-        var btn = document.createElement('button');
-        btn.style.cssText = 'display:flex;align-items:center;gap:10px;justify-content:flex-start;background:' + (cur ? hexToRgba(emp.color,.18) : 'var(--hover)') + ';color:' + (cur ? emp.color : 'var(--text)') + ';padding:13px 15px;font-size:14px;border-radius:12px';
-        var statusText = cur === 'worked' ? ' ✓ отработана' : (cur === 'planned' ? ' • запланирована' : '');
-        btn.innerHTML = '<span class="emp-dot" style="background:' + emp.color + '"></span><span style="flex:1;text-align:left">' + emp.name + statusText + '</span>';
-        btn.onclick = function(){
-          if(!store.shifts[key]) store.shifts[key] = {};
-          var curSt = store.shifts[key][emp.id];
-          if(curSt){ delete store.shifts[key][emp.id]; }
-          else { store.shifts[key][emp.id] = (key > t) ? 'planned' : 'worked'; }
-          var empty = true;
-          for(var x in store.shifts[key]){ empty = false; break; }
-          if(empty) delete store.shifts[key];
-          save(); dayModal.className = 'modal';
-          renderCalendar(); renderSalary();
-        };
-        list.appendChild(btn);
-      })(store.employees[i]);
-    }
+    if(!isAdmin){ alert('Только администратор может менять смены'); return; }
+    var p = key.split('-');
+    document.getElementById('dayModalTitle').textContent = 'Кто работает '+p[2]+'.'+p[1]+'.'+p[0]+'?';
+    var list = document.getElementById('dayModalList'); list.innerHTML='';
+    var dayData = store.shifts[key] || {}, t = todayStr();
+    store.employees.forEach(function(emp){
+      var cur = dayData[emp.id], btn = document.createElement('button');
+      btn.style.cssText = 'display:flex;align-items:center;gap:10px;justify-content:flex-start;background:'+(cur?hexToRgba(emp.color,.18):'var(--hover)')+';color:'+(cur?emp.color:'var(--text)')+';padding:13px 15px;border-radius:12px';
+      btn.innerHTML = '<span class="emp-dot" style="background:'+emp.color+'"></span><span style="flex:1;text-align:left">'+emp.name+(cur==='worked'?' ✓ отработана':cur==='planned'?' • запланирована':'')+'</span>';
+      btn.onclick = function(){
+        if(!store.shifts[key]) store.shifts[key] = {};
+        if(store.shifts[key][emp.id]) delete store.shifts[key][emp.id];
+        else store.shifts[key][emp.id] = key>t ? 'planned' : 'worked';
+        var empty = true; for(var x in store.shifts[key]){ empty=false; break; }
+        if(empty) delete store.shifts[key];
+        saveShifts(); dayModal.className='modal'; renderCalendar(); renderSalary();
+      };
+      list.appendChild(btn);
+    });
     dayModal.className = 'modal open';
   }
-  document.getElementById('cancelDay').onclick = function(){ dayModal.className = 'modal'; };
-  dayModal.onclick = function(e){ if(e.target === dayModal) dayModal.className = 'modal'; };
+  document.getElementById('cancelDay').onclick = function(){ dayModal.className='modal'; };
+  document.getElementById('prevMonth').onclick = function(){ viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()-1, 1); renderCalendar(); };
+  document.getElementById('nextMonth').onclick = function(){ viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()+1, 1); renderCalendar(); };
 
-  document.getElementById('prevMonth').onclick = function(){
-    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()-1, 1); renderCalendar();
-  };
-  document.getElementById('nextMonth').onclick = function(){
-    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()+1, 1); renderCalendar();
-  };
-
-  // ---------- Сотрудники ----------
   function fillEmpSelect(sel, includeAll){
-    var prev = sel.value;
-    sel.innerHTML = '';
-    if(includeAll){
-      var o = document.createElement('option');
-      o.value = '__all__'; o.textContent = 'Все сотрудники';
-      sel.appendChild(o);
-    }
-    for(var i=0;i<store.employees.length;i++){
-      var e = store.employees[i];
-      var opt = document.createElement('option');
-      opt.value = e.id; opt.textContent = e.name;
-      sel.appendChild(opt);
-    }
-    if(prev){
-      var ok = false;
-      for(var j=0;j<sel.options.length;j++) if(sel.options[j].value === prev){ ok = true; break; }
-      if(ok) sel.value = prev;
-    }
+    var prev = sel.value; sel.innerHTML='';
+    if(includeAll){ var o=document.createElement('option'); o.value='__all__'; o.textContent='Все сотрудники'; sel.appendChild(o); }
+    store.employees.forEach(function(e){ var opt=document.createElement('option'); opt.value=e.id; opt.textContent=e.name; sel.appendChild(opt); });
+    if(prev) sel.value = prev;
   }
 
   function renderEmployees(){
-    var list = document.getElementById('empList');
-    list.innerHTML = '';
-    for(var i=0;i<store.employees.length;i++){
-      (function(emp){
-        var item = document.createElement('div');
-        item.className = 'emp-item';
-        item.innerHTML =
-          '<span class="emp-dot" style="background:' + emp.color + '"></span>' +
-          '<span class="nm">' + emp.name + '</span>' +
-          '<span class="rt">' + fmt(emp.rate) + '/смена</span>';
-        var editBtn = document.createElement('button');
-        editBtn.className = 'ghost';
-        editBtn.textContent = '✎';
-        editBtn.onclick = function(){ openEmpModal(emp.id); };
-        var delBtn = document.createElement('button');
-        delBtn.className = 'danger';
-        delBtn.textContent = '✕';
+    var list = document.getElementById('empList'); list.innerHTML='';
+    store.employees.forEach(function(emp){
+      var item = document.createElement('div'); item.className='emp-item';
+      item.innerHTML = '<span class="emp-dot" style="background:'+emp.color+'"></span><span class="nm">'+emp.name+'</span><span style="font-size:12px;color:var(--muted)">'+fmt(emp.rate)+'/смена</span>';
+      if(isAdmin){
+        var editBtn = document.createElement('button'); editBtn.className='ghost'; editBtn.textContent='✎'; editBtn.onclick=function(){ openEmpModal(emp.id); };
+        var delBtn = document.createElement('button'); delBtn.className='danger'; delBtn.textContent='✕';
         delBtn.onclick = function(){
-          if(store.employees.length <= 1){ alert('Должен остаться хотя бы один сотрудник'); return; }
-          if(!confirm('Удалить сотрудника «' + emp.name + '»? Его смены и штрафы останутся в истории.')) return;
-          store.employees = store.employees.filter(function(x){ return x.id !== emp.id; });
-          save(); renderAll();
+          if(store.employees.length<=1) return alert('Остаться должен хотя бы один');
+          if(confirm('Удалить '+emp.name+'?')){ store.employees=store.employees.filter(function(x){return x.id!==emp.id;}); saveEmployees(); renderAll(); }
         };
-        item.appendChild(editBtn);
-        item.appendChild(delBtn);
-        list.appendChild(item);
-      })(store.employees[i]);
-    }
+        item.appendChild(editBtn); item.appendChild(delBtn);
+      }
+      list.appendChild(item);
+    });
   }
 
-  var empModal = document.getElementById('empModal');
-  var editingEmpId = null;
-  var chosenColor = PALETTE[0];
-
+  var empModal = document.getElementById('empModal'), editingEmpId=null, chosenColor=PALETTE[0];
   function renderColorPicker(){
-    var box = document.getElementById('eColors');
-    box.innerHTML = '';
-    for(var i=0;i<PALETTE.length;i++){
-      (function(col){
-        var sw = document.createElement('div');
-        sw.style.cssText = 'width:34px;height:34px;border-radius:10px;cursor:pointer;background:' + col + ';border:3px solid ' + (col === chosenColor ? 'var(--text)' : 'transparent') + ';transition:.15s';
-        sw.onclick = function(){ chosenColor = col; renderColorPicker(); };
-        box.appendChild(sw);
-      })(PALETTE[i]);
-    }
+    var box = document.getElementById('eColors'); box.innerHTML='';
+    PALETTE.forEach(function(col){
+      var sw = document.createElement('div');
+      sw.style.cssText = 'width:34px;height:34px;border-radius:10px;cursor:pointer;background:'+col+';border:3px solid '+(col===chosenColor?'var(--text)':'transparent');
+      sw.onclick = function(){ chosenColor=col; renderColorPicker(); };
+      box.appendChild(sw);
+    });
   }
-
   function openEmpModal(id){
-    editingEmpId = id || null;
-    if(id){
-      var e = findEmp(id);
-      document.getElementById('empModalTitle').textContent = 'Редактировать сотрудника';
-      document.getElementById('eName').value = e.name;
-      document.getElementById('eRate').value = e.rate;
-      chosenColor = e.color;
-    } else {
-      document.getElementById('empModalTitle').textContent = 'Новый сотрудник';
-      document.getElementById('eName').value = '';
-      document.getElementById('eRate').value = 2500;
-      chosenColor = PALETTE[store.employees.length % PALETTE.length];
-    }
-    renderColorPicker();
-    empModal.className = 'modal open';
+    editingEmpId = id||null;
+    if(id){ var e=findEmp(id); document.getElementById('eName').value=e.name; document.getElementById('eRate').value=e.rate; chosenColor=e.color; }
+    else { document.getElementById('eName').value=''; document.getElementById('eRate').value=2500; chosenColor=PALETTE[store.employees.length%PALETTE.length]; }
+    renderColorPicker(); empModal.className='modal open';
   }
-  document.getElementById('addEmpBtn').onclick = function(){ openEmpModal(null); };
-  document.getElementById('cancelEmp').onclick = function(){ empModal.className = 'modal'; };
-  empModal.onclick = function(e){ if(e.target === empModal) empModal.className = 'modal'; };
+  document.getElementById('addEmpBtn').onclick = function(){ if(isAdmin) openEmpModal(null); };
+  document.getElementById('cancelEmp').onclick = function(){ empModal.className='modal'; };
   document.getElementById('saveEmp').onclick = function(){
-    var name = document.getElementById('eName').value.trim();
-    var rate = Number(document.getElementById('eRate').value) || 0;
-    if(!name){ alert('Введите имя'); return; }
-    if(editingEmpId){
-      var e = findEmp(editingEmpId);
-      e.name = name; e.rate = rate; e.color = chosenColor;
-    } else {
-      store.employees.push({ id: 'e' + Date.now(), name: name, color: chosenColor, rate: rate });
-    }
-    save(); empModal.className = 'modal'; renderAll();
+    var name = document.getElementById('eName').value.trim(), rate = Number(document.getElementById('eRate').value)||0;
+    if(!name) return alert('Введите имя');
+    if(editingEmpId){ var e=findEmp(editingEmpId); e.name=name; e.rate=rate; e.color=chosenColor; }
+    else store.employees.push({ id:'e'+Date.now(), name:name, color:chosenColor, rate:rate });
+    saveEmployees(); empModal.className='modal'; renderAll();
   };
 
-  // ---------- Штрафы ----------
   function renderFines(){
-    var filterSel = document.getElementById('finesEmpFilter');
-    fillEmpSelect(filterSel, true);
-    if(!filterSel.value) filterSel.value = '__all__';
-    var activeFilter = filterSel.value;
-
-    var body = document.getElementById('finesBody');
-    body.innerHTML = '';
-    var list = store.fines.filter(function(f){
-      return activeFilter === '__all__' || f.empId === activeFilter;
-    });
-    if(!list.length){
-      body.innerHTML = '<tr><td colspan="9" class="empty">Штрафов пока нет</td></tr>';
-      return;
-    }
-    list.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
-    for(var i=0;i<list.length;i++){
-      var f = list[i];
-      var emp = findEmp(f.empId);
-      var color = emp ? emp.color : '#64748b';
-      var tr = document.createElement('tr');
-      var stText = f.dispute === 'yes' ? 'Оспорен' : (f.ticket === 'yes' ? 'Подтвержден' : 'Без тикета');
-      var stCls  = f.dispute === 'yes' ? 'warn' : (f.ticket === 'yes' ? 'yes' : 'no');
-      var p = f.date.split('-');
-      var niceDate = p[2] + '.' + p[1] + '.' + p[0];
-      tr.innerHTML =
-        '<td data-label="Сотрудник"><span style="display:inline-flex;align-items:center;gap:6px"><span class="emp-dot" style="background:' + color + '"></span><b>' + (emp ? emp.name : '—') + '</b></span></td>' +
-        '<td data-label="Дата">' + niceDate + '</td>' +
-        '<td data-label="ШК"><b>' + (f.shk || '—') + '</b></td>' +
-        '<td data-label="Сумма"><b>' + fmt(f.amount) + '</b></td>' +
-        '<td data-label="Причина">' + (f.reason || '—') + '</td>' +
-        '<td data-label="Тикет"><span class="badge ' + (f.ticket==='yes'?'yes':'no') + '">' + (f.ticket==='yes'?'Да':'Нет') + '</span></td>' +
-        '<td data-label="Оспорен"><span class="badge ' + (f.dispute==='yes'?'warn':'yes') + '">' + (f.dispute==='yes'?'Да':'Нет') + '</span></td>' +
-        '<td data-label="Статус"><span class="badge ' + stCls + '">' + stText + '</span></td>' +
-        '<td style="text-align:right"><button class="danger" data-id="' + f.id + '">✕</button></td>';
+    var filterSel = document.getElementById('finesEmpFilter'); fillEmpSelect(filterSel, true);
+    if(!filterSel.value) filterSel.value='__all__';
+    var af = filterSel.value, body = document.getElementById('finesBody'); body.innerHTML='';
+    var list = store.fines.filter(function(f){ return af==='__all__'||f.empId===af; });
+    if(!list.length){ body.innerHTML='<tr><td colspan="9" class="empty">Штрафов нет</td></tr>'; return; }
+    list.sort(function(a,b){ return a.date<b.date?1:-1; });
+    list.forEach(function(f){
+      var emp=findEmp(f.empId), color=emp?emp.color:'#64748b', tr=document.createElement('tr');
+      var stText = f.dispute==='yes'?'Оспорен':(f.ticket==='yes'?'Подтвержден':'Без тикета');
+      var stCls = f.dispute==='yes'?'warn':(f.ticket==='yes'?'yes':'no');
+      var p = f.date.split('-'), niceDate = p[2]+'.'+p[1]+'.'+p[0];
+      tr.innerHTML = '<td data-label="Сотрудник"><span style="display:inline-flex;align-items:center;gap:6px"><span class="emp-dot" style="background:'+color+'"></span><b>'+(emp?emp.name:'—')+'</b></span></td>'
+        + '<td data-label="Дата">'+niceDate+'</td><td data-label="ШК"><b>'+(f.shk||'—')+'</b></td><td data-label="Сумма"><b>'+fmt(f.amount)+'</b></td>'
+        + '<td data-label="Причина">'+(f.reason||'—')+'</td><td data-label="Тикет"><span class="badge '+(f.ticket==='yes'?'yes':'no')+'">'+(f.ticket==='yes'?'Да':'Нет')+'</span></td>'
+        + '<td data-label="Оспорен"><span class="badge '+(f.dispute==='yes'?'warn':'yes')+'">'+(f.dispute==='yes'?'Да':'Нет')+'</span></td>'
+        + '<td data-label="Статус"><span class="badge '+stCls+'">'+stText+'</span></td>'
+        + '<td style="text-align:right">'+(isAdmin?'<button class="danger" data-id="'+f.id+'">✕</button>':'')+'</td>';
       body.appendChild(tr);
-    }
-    var btns = body.querySelectorAll('button.danger');
-    for(var j=0;j<btns.length;j++){
-      btns[j].onclick = function(){
-        var id = this.getAttribute('data-id');
-        store.fines = store.fines.filter(function(x){ return x.id !== id; });
-        save(); renderFines(); renderSalary();
-      };
-    }
+    });
+    if(isAdmin) body.querySelectorAll('button.danger').forEach(function(b){
+      b.onclick = function(){ store.fines = store.fines.filter(function(x){return x.id!==this.getAttribute('data-id');}.bind(this)); saveFines(); renderFines(); renderSalary(); };
+    });
   }
   document.getElementById('finesEmpFilter').onchange = renderFines;
-
   var fineModal = document.getElementById('fineModal');
   document.getElementById('addFineBtn').onclick = function(){
     fillEmpSelect(document.getElementById('fEmp'), false);
-    document.getElementById('fDate').value = todayStr();
-    document.getElementById('fShk').value = '';
-    document.getElementById('fAmount').value = '';
-    document.getElementById('fReason').value = '';
-    document.getElementById('fTicket').value = 'no';
-    document.getElementById('fDispute').value = 'no';
-    fineModal.className = 'modal open';
+    document.getElementById('fDate').value=todayStr(); document.getElementById('fShk').value=''; document.getElementById('fAmount').value=''; document.getElementById('fReason').value='';
+    fineModal.className='modal open';
   };
-  document.getElementById('cancelFine').onclick = function(){ fineModal.className = 'modal'; };
-  fineModal.onclick = function(e){ if(e.target === fineModal) fineModal.className = 'modal'; };
+  document.getElementById('cancelFine').onclick = function(){ fineModal.className='modal'; };
   document.getElementById('saveFine').onclick = function(){
-    var amount = Number(document.getElementById('fAmount').value);
-    var date = document.getElementById('fDate').value;
-    var empId = document.getElementById('fEmp').value;
-    if(!amount || !date || !empId){ alert('Укажите сотрудника, дату и сумму'); return; }
-    store.fines.push({
-      id: String(Date.now()) + '_' + Math.floor(Math.random()*1000),
-      empId: empId, date: date,
-      shk: document.getElementById('fShk').value.trim(),
-      amount: amount,
-      reason: document.getElementById('fReason').value.trim(),
-      ticket: document.getElementById('fTicket').value,
-      dispute: document.getElementById('fDispute').value
-    });
-    save(); fineModal.className = 'modal'; renderFines(); renderSalary();
+    var amount=Number(document.getElementById('fAmount').value), date=document.getElementById('fDate').value, empId=document.getElementById('fEmp').value;
+    if(!amount||!date||!empId) return alert('Заполните поля');
+    store.fines.push({ id:Date.now()+'_'+Math.floor(Math.random()*1000), empId:empId, date:date, shk:document.getElementById('fShk').value.trim(), amount:amount, reason:document.getElementById('fReason').value.trim(), ticket:document.getElementById('fTicket').value, dispute:document.getElementById('fDispute').value });
+    saveFines(); fineModal.className='modal'; renderFines(); renderSalary();
   };
 
-  // ---------- Бонусы ----------
   function renderBonuses(){
-    var filterSel = document.getElementById('bonusesEmpFilter');
-    fillEmpSelect(filterSel, true);
-    if(!filterSel.value) filterSel.value = '__all__';
-    var activeFilter = filterSel.value;
-
-    var body = document.getElementById('bonusesBody');
-    body.innerHTML = '';
-    var list = store.bonuses.filter(function(b){
-      return activeFilter === '__all__' || b.empId === activeFilter;
-    });
-    if(!list.length){
-      body.innerHTML = '<tr><td colspan="7" class="empty">Бонусов пока нет</td></tr>';
-      return;
-    }
-    list.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
-    for(var i=0;i<list.length;i++){
-      var b = list[i];
-      var emp = findEmp(b.empId);
-      var color = emp ? emp.color : '#64748b';
-      var tr = document.createElement('tr');
-      var stText = b.dispute === 'yes' ? 'Оспорен' : 'Начислен';
-      var stCls  = b.dispute === 'yes' ? 'warn' : 'yes';
-      var p = b.date.split('-');
-      var niceDate = p[2] + '.' + p[1] + '.' + p[0];
-      tr.innerHTML =
-        '<td data-label="Сотрудник"><span style="display:inline-flex;align-items:center;gap:6px"><span class="emp-dot" style="background:' + color + '"></span><b>' + (emp ? emp.name : '—') + '</b></span></td>' +
-        '<td data-label="Дата">' + niceDate + '</td>' +
-        '<td data-label="Сумма"><b style="color:var(--ok)">+' + fmt(b.amount) + '</b></td>' +
-        '<td data-label="Причина">' + (b.reason || '—') + '</td>' +
-        '<td data-label="Оспорен"><span class="badge ' + (b.dispute==='yes'?'warn':'yes') + '">' + (b.dispute==='yes'?'Да':'Нет') + '</span></td>' +
-        '<td data-label="Статус"><span class="badge ' + stCls + '">' + stText + '</span></td>' +
-        '<td style="text-align:right"><button class="danger" data-id="' + b.id + '">✕</button></td>';
+    var filterSel = document.getElementById('bonusesEmpFilter'); fillEmpSelect(filterSel, true);
+    if(!filterSel.value) filterSel.value='__all__';
+    var af = filterSel.value, body = document.getElementById('bonusesBody'); body.innerHTML='';
+    var list = store.bonuses.filter(function(b){ return af==='__all__'||b.empId===af; });
+    if(!list.length){ body.innerHTML='<tr><td colspan="7" class="empty">Бонусов нет</td></tr>'; return; }
+    list.sort(function(a,b){ return a.date<b.date?1:-1; });
+    list.forEach(function(b){
+      var emp=findEmp(b.empId), color=emp?emp.color:'#64748b', tr=document.createElement('tr');
+      var stText = b.dispute==='yes'?'Оспорен':'Начислен', stCls = b.dispute==='yes'?'warn':'yes';
+      var p = b.date.split('-'), niceDate = p[2]+'.'+p[1]+'.'+p[0];
+      tr.innerHTML = '<td data-label="Сотрудник"><span style="display:inline-flex;align-items:center;gap:6px"><span class="emp-dot" style="background:'+color+'"></span><b>'+(emp?emp.name:'—')+'</b></span></td>'
+        + '<td data-label="Дата">'+niceDate+'</td><td data-label="Сумма"><b style="color:var(--ok)">+'+fmt(b.amount)+'</b></td><td data-label="Причина">'+(b.reason||'—')+'</td>'
+        + '<td data-label="Оспорен"><span class="badge '+(b.dispute==='yes'?'warn':'yes')+'">'+(b.dispute==='yes'?'Да':'Нет')+'</span></td>'
+        + '<td data-label="Статус"><span class="badge '+stCls+'">'+stText+'</span></td>'
+        + '<td style="text-align:right">'+(isAdmin?'<button class="danger" data-id="'+b.id+'">✕</button>':'')+'</td>';
       body.appendChild(tr);
-    }
-    var btns = body.querySelectorAll('button.danger');
-    for(var j=0;j<btns.length;j++){
-      btns[j].onclick = function(){
-        var id = this.getAttribute('data-id');
-        store.bonuses = store.bonuses.filter(function(x){ return x.id !== id; });
-        save(); renderBonuses(); renderSalary();
-      };
-    }
+    });
+    if(isAdmin) body.querySelectorAll('button.danger').forEach(function(btn){
+      btn.onclick = function(){ store.bonuses = store.bonuses.filter(function(x){return x.id!==this.getAttribute('data-id');}.bind(this)); saveBonuses(); renderBonuses(); renderSalary(); };
+    });
   }
   document.getElementById('bonusesEmpFilter').onchange = renderBonuses;
-
   var bonusModal = document.getElementById('bonusModal');
   document.getElementById('addBonusBtn').onclick = function(){
     fillEmpSelect(document.getElementById('bEmp'), false);
-    document.getElementById('bDate').value = todayStr();
-    document.getElementById('bAmount').value = '';
-    document.getElementById('bReason').value = '';
-    document.getElementById('bDispute').value = 'no';
-    bonusModal.className = 'modal open';
+    document.getElementById('bDate').value=todayStr(); document.getElementById('bAmount').value=''; document.getElementById('bReason').value='';
+    bonusModal.className='modal open';
   };
-  document.getElementById('cancelBonus').onclick = function(){ bonusModal.className = 'modal'; };
-  bonusModal.onclick = function(e){ if(e.target === bonusModal) bonusModal.className = 'modal'; };
+  document.getElementById('cancelBonus').onclick = function(){ bonusModal.className='modal'; };
   document.getElementById('saveBonus').onclick = function(){
-    var amount = Number(document.getElementById('bAmount').value);
-    var date = document.getElementById('bDate').value;
-    var empId = document.getElementById('bEmp').value;
-    if(!amount || !date || !empId){ alert('Укажите сотрудника, дату и сумму'); return; }
-    store.bonuses.push({
-      id: String(Date.now()) + '_' + Math.floor(Math.random()*1000),
-      empId: empId, date: date,
-      amount: amount,
-      reason: document.getElementById('bReason').value.trim(),
-      dispute: document.getElementById('bDispute').value
-    });
-    save(); bonusModal.className = 'modal'; renderBonuses(); renderSalary();
+    var amount=Number(document.getElementById('bAmount').value), date=document.getElementById('bDate').value, empId=document.getElementById('bEmp').value;
+    if(!amount||!date||!empId) return alert('Заполните поля');
+    store.bonuses.push({ id:Date.now()+'_'+Math.floor(Math.random()*1000), empId:empId, date:date, amount:amount, reason:document.getElementById('bReason').value.trim(), dispute:document.getElementById('bDispute').value });
+    saveBonuses(); bonusModal.className='modal'; renderBonuses(); renderSalary();
   };
 
-  // ---------- Зарплата ----------
   var salaryMonth = document.getElementById('salaryMonth');
-  var now = new Date();
-  salaryMonth.value = now.getFullYear() + '-' + pad(now.getMonth()+1);
+  var now = new Date(); salaryMonth.value = now.getFullYear()+'-'+pad(now.getMonth()+1);
   salaryMonth.onchange = renderSalary;
 
-  function workedFor(empId, y, m, from, to){
-    var count = 0;
-    for(var d = from; d <= to; d++){
-      var dayData = store.shifts[iso(new Date(y, m, d))];
-      if(dayData && dayData[empId] === 'worked') count++;
-    }
-    return count;
-  }
-  function finesFor(empId, y, m, from, to){
-    var res = [];
-    for(var i=0;i<store.fines.length;i++){
-      var f = store.fines[i];
-      if(f.dispute === 'yes') continue;
-      if(f.empId !== empId) continue;
-      var p = f.date.split('-');
-      if(Number(p[0]) === y && (Number(p[1])-1) === m){
-        var day = Number(p[2]);
-        if(day >= from && day <= to) res.push(f);
-      }
-    }
-    return res;
-  }
-  function bonusesFor(empId, y, m, from, to){
-    var res = [];
-    for(var i=0;i<store.bonuses.length;i++){
-      var b = store.bonuses[i];
-      if(b.dispute === 'yes') continue;
-      if(b.empId !== empId) continue;
-      var p = b.date.split('-');
-      if(Number(p[0]) === y && (Number(p[1])-1) === m){
-        var day = Number(p[2]);
-        if(day >= from && day <= to) res.push(b);
-      }
-    }
-    return res;
-  }
+  function workedFor(empId,y,m,from,to){ var c=0; for(var d=from;d<=to;d++){ var dd=store.shifts[iso(new Date(y,m,d))]; if(dd&&dd[empId]==='worked') c++; } return c; }
+  function finesFor(empId,y,m,from,to){ return store.fines.filter(function(f){ if(f.dispute==='yes'||f.empId!==empId) return false; var p=f.date.split('-'); var day=Number(p[2]); return Number(p[0])===y&&Number(p[1])-1===m&&day>=from&&day<=to; }); }
+  function bonusesFor(empId,y,m,from,to){ return store.bonuses.filter(function(b){ if(b.dispute==='yes'||b.empId!==empId) return false; var p=b.date.split('-'); var day=Number(p[2]); return Number(p[0])===y&&Number(p[1])-1===m&&day>=from&&day<=to; }); }
 
   function renderSalary(){
-    autoStatus();
     if(!salaryMonth.value) return;
-    var parts = salaryMonth.value.split('-');
-    var y = Number(parts[0]), m = Number(parts[1])-1;
-    var last = lastDayOfMonth(y, m);
-
-    var cont = document.getElementById('salaryContainer');
-    cont.innerHTML = '';
-
-    var periods = [
-      { name:'Выплата 10 числа', from:1, to:10 },
-      { name:'Выплата в последний день', from:11, to:last }
-    ];
-
-    var blocks = [];
-    for(var e=0; e<store.employees.length; e++){
-      var emp = store.employees[e];
-      var empTotal = 0;
-      var periodData = [];
-      for(var i=0;i<periods.length;i++){
-        var p = periods[i];
-        var shifts = workedFor(emp.id, y, m, p.from, p.to);
-        var gross = shifts * emp.rate;
-        var fines = finesFor(emp.id, y, m, p.from, p.to);
-        var bonuses = bonusesFor(emp.id, y, m, p.from, p.to);
-        var fsum = 0, bsum = 0;
-        for(var j=0;j<fines.length;j++) fsum += fines[j].amount;
-        for(var k2=0;k2<bonuses.length;k2++) bsum += bonuses[k2].amount;
-        var net = gross + bsum - fsum;
-        empTotal += net;
-        periodData.push({ p:p, shifts:shifts, gross:gross, fines:fines, fsum:fsum, bonuses:bonuses, bsum:bsum, net:net });
-      }
-      blocks.push({ emp:emp, total:empTotal, periods:periodData });
-    }
-
-    if(!blocks.length){
-      cont.innerHTML = '<div class="empty">Нет сотрудников. Добавьте их во вкладке «Сотрудники».</div>';
-      return;
-    }
-
-    for(var b=0;b<blocks.length;b++){
-      var block = blocks[b];
-      var emp = block.emp;
-      var blockEl = document.createElement('div');
-      blockEl.className = 'salary-emp-block';
-      blockEl.style.borderColor = hexToRgba(emp.color, .35);
-
-      var headerHTML =
-        '<div class="salary-emp-header">' +
-          '<div class="av" style="background:' + emp.color + '">' + initials(emp.name) + '</div>' +
-          '<div class="info">' +
-            '<div class="nm">' + emp.name + '</div>' +
-            '<div class="rt">Ставка: ' + fmt(emp.rate) + ' / смена</div>' +
-          '</div>' +
-          '<div class="total-net">' +
-            '<div class="lbl">Итого за месяц</div>' +
-            '<div class="val' + (block.total < 0 ? ' neg' : '') + '">' + fmt(block.total) + '</div>' +
-          '</div>' +
-        '</div>';
-
-      var periodsHTML = '<div class="periods">';
-      for(var i=0;i<block.periods.length;i++){
-        var pd = block.periods[i];
-        var fineList = '';
-        if(pd.fines.length){
-          var items = [];
-          for(var k=0;k<pd.fines.length;k++){
-            var f = pd.fines[k];
-            items.push('• ' + f.date.split('-')[2] + '.' + pad(m+1) + ' — ' + fmt(f.amount) + (f.shk ? ' ['+f.shk+']' : '') + (f.reason ? ' ('+f.reason+')' : ''));
-          }
-          fineList = '<div style="font-size:12px;color:var(--muted);margin-top:6px">' + items.join('<br>') + '</div>';
-        }
-        var bonusList = '';
-        if(pd.bonuses.length){
-          var bitems = [];
-          for(var k3=0;k3<pd.bonuses.length;k3++){
-            var bn = pd.bonuses[k3];
-            bitems.push('• ' + bn.date.split('-')[2] + '.' + pad(m+1) + ' — ' + fmt(bn.amount) + (bn.reason ? ' ('+bn.reason+')' : ''));
-          }
-          bonusList = '<div style="font-size:12px;color:var(--ok);margin-top:6px">' + bitems.join('<br>') + '</div>';
-        }
-        periodsHTML +=
-          '<div class="period">' +
-            '<h3>' + pd.p.name + ' <small style="color:var(--muted);font-weight:400">(' + pd.p.from + '–' + pd.p.to + ')</small></h3>' +
-            '<div class="line"><span>Отработано смен</span><b>' + pd.shifts + '</b></div>' +
-            '<div class="line"><span>Начислено</span><span class="plus">+ ' + fmt(pd.gross) + '</span></div>' +
-            '<div class="line"><span>Бонусы (' + pd.bonuses.length + ')</span><span class="plus">+ ' + fmt(pd.bsum) + '</span></div>' +
-            bonusList +
-            '<div class="line"><span>Штрафы (' + pd.fines.length + ')</span><span class="minus">− ' + fmt(pd.fsum) + '</span></div>' +
-            fineList +
-            '<div class="line total"><span>К выплате</span><span>' + fmt(pd.net) + '</span></div>' +
-          '</div>';
-      }
-      periodsHTML += '</div>';
-
-      blockEl.innerHTML = headerHTML + periodsHTML;
+    var parts = salaryMonth.value.split('-'), y=Number(parts[0]), m=Number(parts[1])-1, last=lastDayOfMonth(y,m);
+    var cont = document.getElementById('salaryContainer'); cont.innerHTML='';
+    var periods = [{name:'Выплата 10 числа',from:1,to:10},{name:'Выплата в последний день',from:11,to:last}];
+    if(!store.employees.length){ cont.innerHTML='<div class="empty">Нет сотрудников</div>'; return; }
+    store.employees.forEach(function(emp){
+      var total=0, pData=[];
+      periods.forEach(function(p){
+        var shifts=workedFor(emp.id,y,m,p.from,p.to), gross=shifts*emp.rate;
+        var fines=finesFor(emp.id,y,m,p.from,p.to), bonuses=bonusesFor(emp.id,y,m,p.from,p.to);
+        var fsum=fines.reduce(function(s,f){return s+f.amount;},0), bsum=bonuses.reduce(function(s,b){return s+b.amount;},0);
+        var net=gross+bsum-fsum; total+=net;
+        pData.push({p:p,shifts:shifts,gross:gross,fines:fines,fsum:fsum,bonuses:bonuses,bsum:bsum,net:net});
+      });
+      var blockEl = document.createElement('div'); blockEl.className='salary-emp-block'; blockEl.style.borderColor=hexToRgba(emp.color,.35);
+      var html = '<div class="salary-emp-header"><div class="av" style="background:'+emp.color+'">'+initials(emp.name)+'</div>'
+        + '<div class="info"><div class="nm">'+emp.name+'</div><div class="rt">Ставка: '+fmt(emp.rate)+'</div></div>'
+        + '<div class="total-net"><div class="lbl" style="font-size:11px;color:var(--muted)">Итого</div><div class="val'+(total<0?' neg':'')+'">'+fmt(total)+'</div></div></div><div class="periods">';
+      pData.forEach(function(pd){
+        html += '<div class="period"><h3>'+pd.p.name+' ('+pd.p.from+'–'+pd.p.to+')</h3>'
+          + '<div class="line"><span>Смен</span><b>'+pd.shifts+'</b></div>'
+          + '<div class="line"><span>Начислено</span><span class="plus">+'+fmt(pd.gross)+'</span></div>'
+          + '<div class="line"><span>Бонусы ('+pd.bonuses.length+')</span><span class="plus">+'+fmt(pd.bsum)+'</span></div>'
+          + '<div class="line"><span>Штрафы ('+pd.fines.length+')</span><span class="minus">−'+fmt(pd.fsum)+'</span></div>'
+          + '<div class="line total"><span>К выплате</span><span>'+fmt(pd.net)+'</span></div></div>';
+      });
+      blockEl.innerHTML = html + '</div>';
       cont.appendChild(blockEl);
-    }
+    });
   }
 
-  // ---------- Вкладки ----------
   var tabs = [
-    { btn:'tabBtnCalendar', panel:'panelCalendar', render: renderCalendar },
-    { btn:'tabBtnFines',    panel:'panelFines',    render: renderFines    },
-    { btn:'tabBtnBonuses',  panel:'panelBonuses',  render: renderBonuses  },
-    { btn:'tabBtnSalary',   panel:'panelSalary',   render: renderSalary   },
-    { btn:'tabBtnEmployees',panel:'panelEmployees',render: renderEmployees}
+    {btn:'tabBtnCalendar',panel:'panelCalendar',render:renderCalendar},
+    {btn:'tabBtnFines',panel:'panelFines',render:renderFines},
+    {btn:'tabBtnBonuses',panel:'panelBonuses',render:renderBonuses},
+    {btn:'tabBtnSalary',panel:'panelSalary',render:renderSalary},
+    {btn:'tabBtnEmployees',panel:'panelEmployees',render:renderEmployees}
   ];
   function showTab(idx){
-    for(var i=0;i<tabs.length;i++){
-      document.getElementById(tabs[i].btn).className   = 'tab' + (i===idx ? ' active' : '');
-      document.getElementById(tabs[i].panel).className = 'card' + (i===idx ? '' : ' hidden');
-    }
+    tabs.forEach(function(t,i){ document.getElementById(t.btn).className = 'tab'+(i===idx?' active':''); document.getElementById(t.panel).className = 'card'+(i===idx?'':' hidden'); });
     tabs[idx].render();
   }
-  for(var t=0;t<tabs.length;t++){
-    (function(idx){
-      document.getElementById(tabs[idx].btn).onclick = function(){ showTab(idx); };
-    })(t);
-  }
+  tabs.forEach(function(t,i){ document.getElementById(t.btn).onclick = function(){ showTab(i); }; });
 
-  function renderAll(){
-    renderCalendar(); renderFines(); renderBonuses(); renderSalary(); renderEmployees();
-  }
+  function renderAll(){ renderCalendar(); renderFines(); renderBonuses(); renderSalary(); renderEmployees(); }
 
   applyTheme();
-  renderAll();
-  setInterval(function(){ autoStatus(); }, 60000);
+  loadAll();
+
+  // Автостатус planned -> worked
+  setInterval(function(){
+    var t = todayStr(), changed = false;
+    for(var k in store.shifts){ var day=store.shifts[k]; if(day&&typeof day==='object') for(var eid in day) if(day[eid]==='planned'&&k<t){ day[eid]='worked'; changed=true; } }
+    if(changed) saveShifts();
+  }, 60000);
 
 })();
 </script>
